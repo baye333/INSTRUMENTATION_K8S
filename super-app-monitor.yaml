@@ -3,7 +3,7 @@ kind: ServiceMonitor
 metadata:
   name: super-app-monitor
   labels:
-    release: prometheus
+    release: monitoring
 spec:
   selector:
     matchLabels:

@@ -3,16 +3,16 @@ kind: PrometheusRule
 metadata:
   name: alerte-crash
   labels:
-    release: monitoring-kube-prometheus
+    release: monitoring
 spec:
   groups:
     - name: crash-rules
       rules:
         - alert: CrashApp
-          expr: increase(kube_pod_container_status_restarts_total[5m]) > 2
+          expr: increase(kube_pod_container_status_restarts_total{namespace="default", pod=~"ma-super-app.*"}[5m]) > 2
           for: 1m
           labels:
             severity: critical
           annotations:
-            summary: "Problème dans l’app !"
-            description: "L’app a planté plus de 2 fois en 5 minutes."
+            summary: "Problème dans l'app !"
+            description: "L'app a planté plus de 2 fois en 5 minutes."
